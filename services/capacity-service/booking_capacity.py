@@ -5,6 +5,7 @@
 #                      get test/ experiment pre-defined samples
 
 from fastapi import FastAPI
+import uvicorn
 
 app = FastAPI()
 
@@ -24,7 +25,8 @@ async def get_gantt_by_dates(date_from, date_to):
     return y
 
 if __name__ == "__main__":
-    get_capacity_by_dates("blabla", "bleble")
-    print("hhf")
+    print("1. Python script is executing")
+    uvicorn.run("booking_capacity:app", host="127.0.0.1", port=5000, log_level="info")
+    # get_capacity_by_dates("blabla", "bleble")
+    # print("hhf")
 
-# test git account
